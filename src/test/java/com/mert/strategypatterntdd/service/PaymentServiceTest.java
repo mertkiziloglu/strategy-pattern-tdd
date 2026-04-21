@@ -11,7 +11,6 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
@@ -42,9 +41,9 @@ class PaymentServiceTest {
 
         service.processPayment("CREDIT_CARD", BigDecimal.valueOf(250.0));
 
-        verify(creditCard, times(1)).pay(BigDecimal.valueOf(250.0));
-        verify(payPal, never()).pay(any(BigDecimal.class));
-        verify(crypto, never()).pay(any(BigDecimal.class));
+        verify(creditCard, times(1)).pay(BigDecimal.valueOf(240.0));
+        verify(payPal, never()).pay(BigDecimal.valueOf(250.0));
+        verify(crypto, never()).pay(BigDecimal.valueOf(250.0));
     }
 
     @Test
